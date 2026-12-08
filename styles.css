@@ -546,3 +546,7 @@ footer .wrap{align-items:center}
 .contact-split{max-width:1260px}
 .contact-duo{gap:63px;margin:24px 0 63px}
 @media (max-width:960px){.contact-duo{gap:39px}}
+
+/* contact : la photo réagit au survol, comme le téléphone */
+.contact-photo img{transition:transform .35s cubic-bezier(.3,1.4,.5,1), box-shadow .35s ease}
+@media (hover:hover){.contact-photo:hover img{transform:translateY(-6px) rotate(1deg) scale(1.04);box-shadow:12px 12px 0 var(--brown-2)}}
