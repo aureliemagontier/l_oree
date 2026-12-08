@@ -81,12 +81,10 @@ if (cform) {
   const note = cform.querySelector('.cform-note');
   cform.addEventListener('submit', async e => {
     e.preventDefault();
-    if (cform.querySelector('.cform-honey').value) return;     // robot
-    const key = cform.dataset.web3forms;                        // service rapide si une clé est renseignée
+    if (cform.querySelector('.cform-honey').checked) return;   // robot
     const data = Object.fromEntries(new FormData(cform));
-    const url = key ? 'https://api.web3forms.com/submit'
-                    : cform.action.replace('formsubmit.co/', 'formsubmit.co/ajax/');
-    if (key) { data.access_key = key; data.subject = data._subject; data.from_name = 'Site L’Orée'; }
+    delete data.redirect;
+    const url = cform.action;                                    // Web3Forms
     btn.disabled = true;
     btn.textContent = 'Envoi en cours…';
     cform.classList.add('is-sending');
