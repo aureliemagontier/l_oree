@@ -526,3 +526,11 @@ footer .wrap{align-items:center}
 .cform input,.cform select,.cform textarea{text-align:center}
 .cform textarea{text-align:left}
 .cform .btn-send{justify-self:center}
+
+/* contact : formulaire + téléphone côte à côte */
+.contact-split{max-width:900px}
+.contact-split .contact-photo{max-width:260px}
+.contact-duo{display:grid;grid-template-columns:1.618fr 1fr;gap:39px;align-items:center;margin:0 0 24px}
+.contact-duo .cform{margin:0;width:100%}
+.contact-duo .vphone{width:min(230px,100%);margin:0 auto}
+@media (max-width:760px){.contact-duo{grid-template-columns:1fr;gap:24px}.contact-duo .vphone{order:-1;width:min(200px,60vw)}}
