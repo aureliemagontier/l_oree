@@ -517,36 +517,6 @@ footer .wrap{align-items:center}
 .cform-honey{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 @media (max-width:600px){.cform{padding:18px}.cform-row{grid-template-columns:1fr}.cform .btn-send{justify-self:stretch;justify-content:center}}
 
-/* contact : tout centré sur une seule colonne */
-.contact-split{grid-template-columns:1fr;justify-items:center;max-width:640px;margin-inline:auto;gap:39px}
-.contact-split .contact-photo{width:min(260px,70vw);margin:0 auto}
-.contact-text{width:100%;text-align:center}
-.cform{text-align:center}
-.cform label{justify-items:center}
-.cform input,.cform select,.cform textarea{text-align:center}
-.cform textarea{text-align:left}
-.cform .btn-send{justify-self:center}
-
-/* contact : formulaire + téléphone côte à côte */
-.contact-split{max-width:900px}
-.contact-split .contact-photo{max-width:260px}
-.contact-duo{display:grid;grid-template-columns:1.618fr 1fr;gap:39px;align-items:center;margin:0 0 24px}
-.contact-duo .cform{margin:0;width:100%}
-.contact-duo .vphone{width:min(230px,100%);margin:0 auto}
-@media (max-width:760px){.contact-duo{grid-template-columns:1fr;gap:24px}.contact-duo .vphone{order:-1;width:min(200px,60vw)}}
-
-/* contact : photo | formulaire | téléphone sur une même ligne */
-.contact-split{max-width:1180px}
-.contact-duo{grid-template-columns:1fr 1.618fr 1fr;gap:39px;align-items:center}
-.contact-duo .contact-photo{width:100%;max-width:260px;margin:0 auto}
-@media (max-width:960px){.contact-duo{grid-template-columns:1fr 1fr}.contact-duo .cform{grid-column:1 / -1;order:3}}
-@media (max-width:600px){.contact-duo{grid-template-columns:1fr}.contact-duo .contact-photo{max-width:220px}.contact-duo .vphone{order:2}}
-
-/* contact : plus d'air entre les blocs */
-.contact-split{max-width:1260px}
-.contact-duo{gap:63px;margin:24px 0 63px}
-@media (max-width:960px){.contact-duo{gap:39px}}
-
 /* contact : la photo réagit au survol, comme le téléphone */
 .contact-photo img{transition:transform .35s cubic-bezier(.3,1.4,.5,1), box-shadow .35s ease}
 @media (hover:hover){.contact-photo:hover img{transform:translateY(-6px) rotate(1deg) scale(1.04);box-shadow:12px 12px 0 var(--brown-2)}}
