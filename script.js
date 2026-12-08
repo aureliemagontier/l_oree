@@ -53,8 +53,19 @@ if (cards.length) {
         if (v.poster) big.poster = v.poster;
         big.controls = true; big.autoplay = true; big.playsInline = true;
         v.querySelectorAll('track').forEach(t => { const c = t.cloneNode(); c.default = true; big.appendChild(c); });
-        big.crossOrigin = 'anonymous';
         media.appendChild(big);
+        // sous-titres affichés sous la vidéo (et non par-dessus)
+        if (big.querySelector('track')) {
+          const subs = document.createElement('p');
+          subs.className = 'lb-subs';
+          media.appendChild(subs);
+          const hook = () => {
+            const tr = big.textTracks[0]; if (!tr) return;
+            tr.mode = 'hidden';
+            tr.oncuechange = () => { subs.textContent = [...(tr.activeCues || [])].map(c => c.text).join(' '); };
+          };
+          hook(); big.textTracks.addEventListener('addtrack', hook);
+        }
       } else if (img) {
         const big = img.cloneNode();
         big.removeAttribute('loading');

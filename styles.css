@@ -552,3 +552,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 html.motion-paused *,html.motion-paused *::before,html.motion-paused *::after{animation-play-state:paused!important}
 .rec-dot{animation-iteration-count:3!important}
 .vphone-img,.vp-ring{animation-iteration-count:1!important}
+
+/* visionneuse : sous-titres sous la vidéo */
+.lb-media:has(.lb-subs) video{height:min(66vh,800px)}
+.lb-subs{box-sizing:border-box;width:min(560px,92vw);min-height:3.2em;margin:12px auto 0;padding:8px 14px;color:var(--cream-2);background:rgba(47,28,22,.85);border-radius:8px;text-align:center;font-size:1.05rem;line-height:1.45}
+.lb-subs:empty{background:transparent}
+@media (max-width:520px){.lb-media:has(.lb-subs) video{max-height:60vh}}
