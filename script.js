@@ -68,3 +68,7 @@ if (cards.length) {
     tile.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
   });
 }
+
+// contact : message de confirmation après envoi du formulaire
+const sent = document.querySelector('.cform-sent');
+if (sent && new URLSearchParams(location.search).has('envoye')) sent.hidden = false;

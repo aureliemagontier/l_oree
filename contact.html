@@ -61,6 +61,33 @@
           </svg>
         </span>
       </a>
+      <!-- ===== FORMULAIRE (envoi via FormSubmit, sans serveur) ===== -->
+      <form class="cform" action="https://formsubmit.co/aurelie.magontier@loreedesign.com" method="POST">
+        <p class="cform-sent" hidden>Merci&nbsp;! Votre message est bien parti, je vous réponds très vite.</p>
+        <input type="hidden" name="_subject" value="Nouveau message depuis loreedesign.com">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_next" value="https://loreedesign.com/contact.html?envoye=1#contact">
+        <input type="text" name="_honey" class="cform-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="cform-row">
+          <label>Votre nom<input type="text" name="nom" autocomplete="name" required></label>
+          <label>Votre e-mail<input type="email" name="email" autocomplete="email" required></label>
+        </div>
+        <label>Votre projet
+          <select name="projet">
+            <option>Réseaux sociaux</option>
+            <option>Vidéo</option>
+            <option>Site web</option>
+            <option>Un peu de tout</option>
+            <option>Autre chose</option>
+          </select>
+        </label>
+        <label>Votre message<textarea name="message" rows="5" required placeholder="Parlez-moi de vous, de votre projet, de vos envies…"></textarea></label>
+        <button class="btn btn-send" type="submit">Envoyer le message</button>
+        <p class="cform-note">Vos informations servent uniquement à vous répondre.</p>
+      </form>
+      <!-- ===== FIN FORMULAIRE ===== -->
+
       <div class="contact-links">
         <a class="btn btn-alt" href="mailto:aurelie.magontier@loreedesign.com">✉ aurelie.magontier@loreedesign.com</a>
       </div>
