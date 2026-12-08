@@ -3,23 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Contact · L’Orée — Aurélie Magontier</title>
+<title>Contact et devis gratuit · L’Orée, Évreux (Eure)</title>
 <meta name="description" content="Contactez Aurélie Magontier pour votre projet de réseaux sociaux, de vidéo ou de site web — Évreux, Eure.">
 <link rel="stylesheet" href="fonts.css">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="L’Orée">
-<meta property="og:title" content="Contact · L’Orée — Aurélie Magontier">
+<meta property="og:title" content="Contact et devis gratuit · L’Orée, Évreux (Eure)">
 <meta property="og:description" content="Contactez Aurélie Magontier pour votre projet de réseaux sociaux, de vidéo ou de site web — Évreux, Eure.">
 <meta property="og:url" content="https://loreedesign.com/contact.html">
-<meta property="og:image" content="https://loreedesign.com/images/og-image.png">
+<meta property="og:image" content="https://loreedesign.com/images/loree-community-manager-videaste-evreux.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css?v=10">
+<link rel="canonical" href="https://loreedesign.com/contact.html">
+<meta property="og:image:alt" content="L’Orée — Aurélie Magontier, community manager et vidéaste à Évreux">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#a93a1c">
+<link rel="stylesheet" href="styles.css?v=11">
 </head>
 <body>
+<a class="skip" href="#contenu">Aller au contenu</a>
 
 <div class="stripes" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
 
@@ -39,20 +44,20 @@
   </div>
 </header>
 
-<main>
+<main id="contenu">
   <section id="contact" class="contact">
     <div class="wrap contact-split reveal">
       <figure class="contact-photo">
-        <img src="images/portrait-rire.jpg" alt="Aurélie Magontier en train de rire, la main tendue vers l’objectif" width="1334" height="2000">
+        <img src="images/aurelie-magontier-community-manager-evreux.jpg" alt="Aurélie Magontier en train de rire, la main tendue vers l’objectif" width="1334" height="2000">
       </figure>
       <div class="contact-text">
       <span class="rec-tag"><span class="rec-dot" aria-hidden="true"></span>REC</span>
-      <h2>On enregistre ensemble&nbsp;?</h2>
+      <h1>On enregistre ensemble&nbsp;?</h1>
       <span class="script">Racontez-moi votre projet</span>
       <p class="contact-zone">Basée à Évreux · Eure &amp; Normandie · à distance partout en France</p>
       <a class="vphone" href="mailto:aurelie.magontier@loreedesign.com" aria-label="Écrire à L’Orée par e-mail">
         <span class="vphone-stage">
-          <img class="vphone-img" src="images/telephone-vintage.webp?v=4" alt="" width="600" height="600">
+          <img class="vphone-img" src="images/telephone-vintage-contact-loree.webp?v=4" alt="" width="600" height="600">
           <svg class="vp-ring" viewBox="0 0 240 200" aria-hidden="true" focusable="false">
             <g fill="none" stroke="#f4b942" stroke-width="4" stroke-linecap="round">
               <path d="M30 40 Q18 56 26 74"/><path d="M14 30 Q-2 56 10 84"/>
@@ -63,7 +68,7 @@
       </a>
       <!-- ===== FORMULAIRE (envoi via Web3Forms, sans serveur) ===== -->
       <form class="cform" action="https://api.web3forms.com/submit" method="POST">
-        <p class="cform-sent" hidden>Merci&nbsp;! Votre message est bien parti, je vous réponds très vite.</p>
+        <p class="cform-sent" role="status" hidden>Merci&nbsp;! Votre message est bien parti, je vous réponds très vite.</p>
         <input type="hidden" name="access_key" value="ba2c6c8c-be04-4f0a-ac42-7fc891d50882">
         <input type="hidden" name="subject" value="Nouveau message depuis loreedesign.com">
         <input type="hidden" name="from_name" value="Site L’Orée">
@@ -84,7 +89,7 @@
         </label>
         <label>Votre message<textarea name="message" rows="5" required placeholder="Parlez-moi de vous, de votre projet, de vos envies…"></textarea></label>
         <button class="btn btn-send" type="submit">Envoyer le message</button>
-        <p class="cform-note">Vos informations servent uniquement à vous répondre.</p>
+        <p class="cform-note" aria-live="polite">Vos informations servent uniquement à vous répondre.</p>
       </form>
       <!-- ===== FIN FORMULAIRE ===== -->
 
@@ -115,6 +120,6 @@
   </div>
 </footer>
 
-<script src="script.js?v=4"></script>
+<script src="script.js?v=5"></script>
 </body>
 </html>

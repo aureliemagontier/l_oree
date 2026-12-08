@@ -5,7 +5,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   (function spin(){
     const step = 0.6 + Math.min(boost, 40) * 0.25;
     boost *= 0.9; angle = (angle + step) % 360;
-    reels.forEach(r => r.style.transform = `rotate(${angle}deg)`);
+    if (!document.documentElement.classList.contains('motion-paused')) reels.forEach(r => r.style.transform = `rotate(${angle}deg)`);
     requestAnimationFrame(spin);
   })();
 }
@@ -108,3 +108,11 @@ if (cform) {
     }
   });
 }
+
+// accessibilité : bouton pause des animations (page d'accueil)
+const motionBtn = document.querySelector('.motion-toggle');
+if (motionBtn) motionBtn.addEventListener('click', () => {
+  const paused = document.documentElement.classList.toggle('motion-paused');
+  motionBtn.setAttribute('aria-pressed', paused);
+  motionBtn.setAttribute('aria-label', paused ? 'Relancer les animations' : 'Mettre en pause les animations');
+});

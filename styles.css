@@ -7,7 +7,7 @@
   --sand:#e9b97a;
   --brown:#4a2c22;
   --brown-2:#2f1c16;
-  --muted:#7a6656;
+  --muted:#725e4f;
 
   --f-display:'Fraunces', Georgia, serif;
   --f-script:'Yellowtail', 'Brush Script MT', cursive;
@@ -81,7 +81,7 @@ nav a:hover{border-color:var(--orange)}
   background:linear-gradient(180deg,var(--yellow) 0 34%,transparent 34% 37%,var(--orange) 37% 52%,transparent 52% 56%,var(--rust) 56% 67%,transparent 67% 72%,var(--brown) 72% 79%,transparent 79%);
   -webkit-mask:linear-gradient(#000 0 79%,transparent 79%);mask:linear-gradient(#000 0 79%,transparent 79%)}
 .reel{position:absolute;top:47.46%;width:10.757%;aspect-ratio:1;margin-top:-5.378%;border-radius:50%;
-  background-image:url(images/cassette.webp);background-size:929.6% auto;will-change:transform}
+  background-image:url(images/cassette-retro-loree-fond.webp);background-size:929.6% auto;will-change:transform}
 .reel-l{left:26.69%;background-position:29.91% 46.95%}
 .reel-r{left:62.75%;background-position:70.31% 46.95%}
 
@@ -528,3 +528,27 @@ footer .wrap{align-items:center}
 .cform-note a{color:var(--rust);font-weight:700}
 .cform .btn-send{justify-self:center}
 .cform-note{text-align:center}
+
+/* ===== Accessibilité (WCAG 2.1 AA) ===== */
+/* lien d'évitement */
+.skip{position:absolute;left:12px;top:-60px;z-index:1000;padding:10px 16px;background:var(--brown-2);color:var(--cream-2);border-radius:8px;font-weight:700;text-decoration:none;transition:top .2s}
+.skip:focus{top:12px;outline:3px solid var(--yellow);outline-offset:2px}
+/* focus clavier visible partout */
+a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--brown-2);outline-offset:3px;border-radius:4px}
+.contact a:focus-visible,.contact button:focus-visible,.marquee-wrap :focus-visible,footer a:focus-visible{outline-color:var(--yellow)}
+/* titres h1 des pages intérieures = même rendu que les anciens h2 */
+.section-head h1{font-size:clamp(2.3rem,4.5vw,var(--t2));margin-top:10px}
+.about h1{font-size:clamp(2.3rem,4.5vw,var(--t2));margin:10px 0 20px}
+.contact h1{font-size:clamp(2.3rem,6vw,var(--t1))}
+/* contrastes : jaune sur rouille seulement en grand corps */
+.social-title{font-size:1.5rem}
+.work-gal .cover-rust .cover-kick,.work-gal .cover-rust .cover-foot{opacity:1}
+.work-gal .cover-script{font-size:1.5rem}
+/* animations : bouton pause + durées limitées (critère 2.2.2) */
+.marquee-wrap{position:relative}
+.motion-toggle{position:absolute;right:10px;top:50%;transform:translateY(-50%);z-index:2;width:36px;height:36px;padding:0;border:2px solid var(--cream-2);border-radius:50%;background:var(--brown-2);color:var(--cream-2);font-size:0;cursor:pointer}
+.motion-toggle::before{content:"❚❚";font-size:.7rem;letter-spacing:-1px}
+.motion-toggle[aria-pressed="true"]::before{content:"▶";font-size:.8rem}
+html.motion-paused *,html.motion-paused *::before,html.motion-paused *::after{animation-play-state:paused!important}
+.rec-dot{animation-iteration-count:3!important}
+.vphone-img,.vp-ring{animation-iteration-count:1!important}
