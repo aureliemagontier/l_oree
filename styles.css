@@ -516,3 +516,13 @@ footer .wrap{align-items:center}
 .cform-sent{margin:0;padding:12px 14px;background:var(--yellow);border-radius:8px;font-weight:700}
 .cform-honey{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 @media (max-width:600px){.cform{padding:18px}.cform-row{grid-template-columns:1fr}.cform .btn-send{justify-self:stretch;justify-content:center}}
+
+/* contact : tout centré sur une seule colonne */
+.contact-split{grid-template-columns:1fr;justify-items:center;max-width:640px;margin-inline:auto;gap:39px}
+.contact-split .contact-photo{width:min(260px,70vw);margin:0 auto}
+.contact-text{width:100%;text-align:center}
+.cform{text-align:center}
+.cform label{justify-items:center}
+.cform input,.cform select,.cform textarea{text-align:center}
+.cform textarea{text-align:left}
+.cform .btn-send{justify-self:center}
