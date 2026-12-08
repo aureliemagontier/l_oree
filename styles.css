@@ -558,3 +558,18 @@ html.motion-paused *,html.motion-paused *::before,html.motion-paused *::after{an
 .lb-subs{box-sizing:border-box;width:min(560px,92vw);min-height:3.2em;margin:12px auto 0;padding:8px 14px;color:var(--cream-2);background:rgba(47,28,22,.85);border-radius:8px;text-align:center;font-size:1.05rem;line-height:1.45}
 .lb-subs:empty{background:transparent}
 @media (max-width:520px){.lb-media:has(.lb-subs) video{max-height:60vh}}
+
+/* REC : clignote en continu, avec un bouton pause à côté (critère 2.2.2) */
+.rec-dot{animation-iteration-count:infinite!important}
+.vphone-img,.vp-ring{animation-iteration-count:infinite!important}
+.rec-line{display:inline-flex;align-items:center;gap:10px}
+.motion-toggle-rec{position:static;transform:none;width:30px;height:30px;border-color:currentColor;background:transparent;color:inherit}
+.motion-toggle-rec:hover{background:rgba(251,241,218,.15)}
+.rec-line{margin-bottom:18px}
+.rec-line .rec-tag{margin-bottom:0}
+
+/* visionneuse : tout centré (horizontalement et verticalement) */
+.lightbox{inset:0;width:100%;height:100%}
+.lb-inner{padding:64px 16px;box-sizing:border-box;justify-content:center;min-height:100%}
+.lb-media{display:flex;flex-direction:column;align-items:center}
+.lb-media img,.lb-media video{margin-inline:auto}

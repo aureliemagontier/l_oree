@@ -34,7 +34,7 @@ if (cards.length) {
   const cap = box.querySelector('.lb-cap');
 
   const close = () => box.close();
-  box.addEventListener('close', () => { media.innerHTML = ''; });
+  box.addEventListener('close', () => { media.querySelectorAll('video').forEach(v => v.pause()); });
   box.querySelector('.lb-close').addEventListener('click', close);
   box.addEventListener('click', e => { if (e.target === box || e.target === box.querySelector('.lb-inner')) close(); });
 
@@ -45,6 +45,7 @@ if (cards.length) {
     tile.setAttribute('tabindex', '0');
     tile.setAttribute('aria-label', 'Ouvrir en grand : ' + title);
     const open = () => {
+      media.innerHTML = '';
       const v = tile.querySelector('video');
       const img = tile.querySelector('img');
       if (v) {
@@ -122,10 +123,12 @@ if (cform) {
   });
 }
 
-// accessibilité : bouton pause des animations (page d'accueil)
-const motionBtn = document.querySelector('.motion-toggle');
-if (motionBtn) motionBtn.addEventListener('click', () => {
+// accessibilité : boutons pause des animations (tous synchronisés)
+const motionBtns = document.querySelectorAll('.motion-toggle');
+motionBtns.forEach(b => b.addEventListener('click', () => {
   const paused = document.documentElement.classList.toggle('motion-paused');
-  motionBtn.setAttribute('aria-pressed', paused);
-  motionBtn.setAttribute('aria-label', paused ? 'Relancer les animations' : 'Mettre en pause les animations');
-});
+  motionBtns.forEach(x => {
+    x.setAttribute('aria-pressed', paused);
+    x.setAttribute('aria-label', paused ? 'Relancer les animations' : 'Mettre en pause les animations');
+  });
+}));
