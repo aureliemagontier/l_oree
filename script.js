@@ -52,6 +52,8 @@ if (cards.length) {
         big.src = v.getAttribute('src').split('#')[0];
         if (v.poster) big.poster = v.poster;
         big.controls = true; big.autoplay = true; big.playsInline = true;
+        v.querySelectorAll('track').forEach(t => { const c = t.cloneNode(); c.default = true; big.appendChild(c); });
+        big.crossOrigin = 'anonymous';
         media.appendChild(big);
       } else if (img) {
         const big = img.cloneNode();
