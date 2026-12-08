@@ -534,3 +534,10 @@ footer .wrap{align-items:center}
 .contact-duo .cform{margin:0;width:100%}
 .contact-duo .vphone{width:min(230px,100%);margin:0 auto}
 @media (max-width:760px){.contact-duo{grid-template-columns:1fr;gap:24px}.contact-duo .vphone{order:-1;width:min(200px,60vw)}}
+
+/* contact : photo | formulaire | téléphone sur une même ligne */
+.contact-split{max-width:1180px}
+.contact-duo{grid-template-columns:1fr 1.618fr 1fr;gap:39px;align-items:center}
+.contact-duo .contact-photo{width:100%;max-width:260px;margin:0 auto}
+@media (max-width:960px){.contact-duo{grid-template-columns:1fr 1fr}.contact-duo .cform{grid-column:1 / -1;order:3}}
+@media (max-width:600px){.contact-duo{grid-template-columns:1fr}.contact-duo .contact-photo{max-width:220px}.contact-duo .vphone{order:2}}
