@@ -72,3 +72,41 @@ if (cards.length) {
 // contact : message de confirmation après envoi du formulaire
 const sent = document.querySelector('.cform-sent');
 if (sent && new URLSearchParams(location.search).has('envoye')) sent.hidden = false;
+
+// contact : envoi du formulaire en arrière-plan (la page ne reste pas bloquée)
+const cform = document.querySelector('.cform');
+if (cform) {
+  const btn = cform.querySelector('.btn-send');
+  const label = btn.textContent;
+  const note = cform.querySelector('.cform-note');
+  cform.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (cform.querySelector('.cform-honey').value) return;     // robot
+    const key = cform.dataset.web3forms;                        // service rapide si une clé est renseignée
+    const data = Object.fromEntries(new FormData(cform));
+    const url = key ? 'https://api.web3forms.com/submit'
+                    : cform.action.replace('formsubmit.co/', 'formsubmit.co/ajax/');
+    if (key) { data.access_key = key; data.subject = data._subject; data.from_name = 'Site L’Orée'; }
+    btn.disabled = true;
+    btn.textContent = 'Envoi en cours…';
+    cform.classList.add('is-sending');
+    try {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 45000);
+      const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data), signal: ctrl.signal });
+      clearTimeout(timer);
+      const out = await res.json().catch(() => ({}));
+      if (!res.ok || out.success === false || out.success === 'false') throw new Error(out.message || res.status);
+      cform.reset();
+      sent.hidden = false;
+      sent.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      btn.textContent = 'Message envoyé ✓';
+    } catch (err) {
+      btn.disabled = false;
+      btn.textContent = label;
+      note.innerHTML = 'Oups, l’envoi n’a pas abouti. Réessayez, ou écrivez-moi directement : <a href="mailto:aurelie.magontier@loreedesign.com">aurelie.magontier@loreedesign.com</a>';
+    } finally {
+      cform.classList.remove('is-sending');
+    }
+  });
+}

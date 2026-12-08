@@ -520,3 +520,11 @@ footer .wrap{align-items:center}
 /* contact : la photo réagit au survol, comme le téléphone */
 .contact-photo img{transition:transform .35s cubic-bezier(.3,1.4,.5,1), box-shadow .35s ease}
 @media (hover:hover){.contact-photo:hover img{transform:translateY(-6px) rotate(1deg) scale(1.04);box-shadow:12px 12px 0 var(--brown-2)}}
+
+/* contact : état « envoi en cours » */
+.cform .btn-send:disabled{cursor:progress;opacity:.85}
+.cform.is-sending .btn-send::after{content:"";width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:cform-spin .8s linear infinite}
+@keyframes cform-spin{to{transform:rotate(360deg)}}
+.cform-note a{color:var(--rust);font-weight:700}
+.cform .btn-send{justify-self:center}
+.cform-note{text-align:center}
