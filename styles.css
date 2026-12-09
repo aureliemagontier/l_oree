@@ -165,7 +165,7 @@ section{padding:clamp(64px,9vw,120px) 0}
 .tag-a{background:var(--rust);color:var(--cream-2)}
 .tag-b{background:var(--orange)}
 .tag-c{background:var(--yellow)}
-.work h3{font-size:1.45rem;margin-bottom:8px}
+.work h2,.work h3{font-size:1.45rem;margin-bottom:8px}
 .work p{color:var(--muted);font-size:1rem;margin:0}
 
 /* avis */
@@ -333,7 +333,7 @@ nav a[aria-current="page"]{border-color:var(--rust)}
 .work-gal .work-body{padding:0 2px;background:none}
 .work-gal .jcard-band{display:block;font-weight:600;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:0 0 4px}
 .work-gal .jcard-band span:first-child{display:none}
-.work-gal h3{font-size:1.2rem;font-weight:700;line-height:1.2;margin:0}
+.work-gal h2,.work-gal h3{font-size:1.2rem;font-weight:700;line-height:1.2;margin:0}
 .work-gal p{display:none}
 .work-gal .play-btn{left:50%;top:50%;bottom:auto;transform:translate(-50%,-50%);width:64px;height:64px;padding:0;justify-content:center;border:1.5px solid rgba(255,255,255,.85);background:rgba(20,12,10,.35);box-shadow:none;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
 .work-gal .play-btn:hover{transform:translate(-50%,-50%) scale(1.06);box-shadow:none}
@@ -344,7 +344,7 @@ nav a[aria-current="page"]{border-color:var(--rust)}
 @media (max-width:520px){
   .works:has(.work-gal){grid-template-columns:1fr 1fr;gap:16px 8px}
   .work-gal{gap:10px}
-  .work-gal h3{font-size:1rem}
+  .work-gal h2,.work-gal h3{font-size:1rem}
   .work-gal .jcard-band{font-size:.64rem;letter-spacing:.14em}
   .work-gal .play-btn{width:48px;height:48px}
   .work-gal .play-ico::before{border-width:8px 0 8px 13px;margin-left:4px}
@@ -359,7 +359,7 @@ nav a[aria-current="page"]{border-color:var(--rust)}
 /* créations : vignettes plus petites */
 .works:has(.work-gal){grid-template-columns:repeat(auto-fill,minmax(140px,160px));gap:24px 12px}
 @media (max-width:520px){ .works:has(.work-gal){grid-template-columns:1fr 1fr;gap:16px 8px} }
-.work-gal h3{font-size:1.02rem}
+.work-gal h2,.work-gal h3{font-size:1.02rem}
 .work-gal .jcard-band{font-size:.66rem}
 
 /* créations : visionneuse en grand */

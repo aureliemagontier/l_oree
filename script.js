@@ -40,7 +40,7 @@ if (cards.length) {
 
   cards.forEach(card => {
     const tile = card.querySelector('.work-media');
-    const title = card.querySelector('h3')?.textContent || '';
+    const title = card.querySelector('h2,h3')?.textContent || '';
     tile.setAttribute('role', 'button');
     tile.setAttribute('tabindex', '0');
     tile.setAttribute('aria-label', 'Ouvrir en grand : ' + title);
