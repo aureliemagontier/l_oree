@@ -53,7 +53,7 @@ if (cards.length) {
         big.src = v.getAttribute('src').split('#')[0];
         if (v.poster) big.poster = v.poster;
         big.controls = true; big.autoplay = true; big.playsInline = true;
-        v.querySelectorAll('track').forEach(t => { const c = t.cloneNode(); c.default = true; big.appendChild(c); });
+        if (!v.hasAttribute('data-soustitres-incrustes')) v.querySelectorAll('track').forEach(t => { const c = t.cloneNode(); c.default = true; big.appendChild(c); });
         media.appendChild(big);
         // sous-titres affichés sous la vidéo (et non par-dessus)
         if (big.querySelector('track')) {

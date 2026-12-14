@@ -573,3 +573,7 @@ html.motion-paused *,html.motion-paused *::before,html.motion-paused *::after{an
 .lb-inner{padding:64px 16px;box-sizing:border-box;justify-content:center;min-height:100%}
 .lb-media{display:flex;flex-direction:column;align-items:center}
 .lb-media img,.lb-media video{margin-inline:auto}
+/* Couverture jaune (4e création) */
+.work-gal .cover-yellow{background:var(--yellow);color:var(--brown-2)}
+.work-gal .cover-yellow .cover-script{color:var(--rust)}
+.work-gal .cover-yellow .cover-kick,.work-gal .cover-yellow .cover-foot{opacity:1}
